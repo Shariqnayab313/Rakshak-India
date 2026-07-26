@@ -16,17 +16,40 @@ const userSchema = new mongoose.Schema(
       unique: true,
       lowercase: true,
       trim: true,
+      index: true,
     },
 
     phone: {
       type: String,
       required: [true, "Phone number is required"],
+      unique: true,
       trim: true,
+      index: true,
+    },
+
+    isEmailVerified: {
+      type: Boolean,
+      default: false,
+    },
+
+    isPhoneVerified: {
+      type: Boolean,
+      default: false,
     },
 
     bloodGroup: {
       type: String,
-      enum: ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-", "Not Added"],
+      enum: [
+        "A+",
+        "A-",
+        "B+",
+        "B-",
+        "AB+",
+        "AB-",
+        "O+",
+        "O-",
+        "Not Added",
+      ],
       default: "Not Added",
     },
 
@@ -51,10 +74,21 @@ const userSchema = new mongoose.Schema(
       select: false,
     },
 
+    passwordChangedAt: {
+      type: Date,
+      default: null,
+    },
+
     role: {
       type: String,
       enum: ["user", "police", "hospital", "admin"],
-     default: "user",
+      default: "user",
+    },
+
+    accountStatus: {
+      type: String,
+      enum: ["pending", "active", "blocked"],
+      default: "pending",
     },
   },
   {

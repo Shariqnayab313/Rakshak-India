@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 
 import connectDB from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
+import otpRoutes from "./routes/otpRoutes.js";
 import emergencyContactRoutes from "./routes/emergencyContactRoutes.js";
 import emergencyRoutes from "./routes/emergencyRoutes.js";
 import firRoutes from "./routes/firRoutes.js";
@@ -69,6 +70,7 @@ app.get("/", (req, res) => {
 
 // API Routes
 app.use("/api/auth", authRoutes);
+app.use("/api/otp", otpRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/emergency-contacts", emergencyContactRoutes);
 app.use("/api/emergencies", emergencyRoutes);
